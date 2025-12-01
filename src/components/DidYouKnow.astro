@@ -6,45 +6,19 @@ interface Props {
 const { title = "Did You Know?" } = Astro.props;
 ---
 
-<div class="did-you-know my-6">
-  <button
-    class="accordion-trigger w-full p-4 bg-gradient-to-r from-yellow-100 to-amber-100 rounded-xl border-2 border-yellow-300 flex items-center gap-3 hover:from-yellow-50 hover:to-amber-50 transition-all group"
-    aria-expanded="false"
+<details class="did-you-know my-6 group">
+  <summary
+    class="w-full p-4 bg-gradient-to-r from-yellow-100 to-amber-100 rounded-xl border-2 border-yellow-300 flex items-center gap-3 hover:from-yellow-50 hover:to-amber-50 transition-all cursor-pointer list-none"
   >
-    <span class="text-3xl group-hover:animate-wiggle">💡</span>
+    <span class="text-3xl">💡</span>
     <span class="text-lg font-bold text-amber-800">{title}</span>
-    <span class="ml-auto text-amber-600 chevron transition-transform duration-300">
+    <span class="ml-auto text-amber-600 transition-transform duration-300 group-open:rotate-180">
       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
       </svg>
     </span>
-  </button>
-  <div class="accordion-content overflow-hidden max-h-0 transition-all duration-300 ease-out">
-    <div class="p-4 bg-yellow-50 rounded-b-xl border-2 border-t-0 border-yellow-200">
-      <slot />
-    </div>
+  </summary>
+  <div class="p-4 bg-yellow-50 rounded-b-xl border-2 border-t-0 border-yellow-200">
+    <slot />
   </div>
-</div>
-
-<script>
-  document.querySelectorAll('.did-you-know').forEach(accordion => {
-    const trigger = accordion.querySelector('.accordion-trigger');
-    const content = accordion.querySelector('.accordion-content');
-    const chevron = accordion.querySelector('.chevron');
-
-    trigger?.addEventListener('click', () => {
-      const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
-      trigger.setAttribute('aria-expanded', (!isExpanded).toString());
-
-      if (!isExpanded) {
-        content?.classList.remove('max-h-0');
-        content?.classList.add('max-h-96');
-        chevron?.classList.add('rotate-180');
-      } else {
-        content?.classList.add('max-h-0');
-        content?.classList.remove('max-h-96');
-        chevron?.classList.remove('rotate-180');
-      }
-    });
-  });
-</script>
+</details>
