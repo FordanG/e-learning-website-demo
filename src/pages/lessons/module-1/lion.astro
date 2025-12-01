@@ -1,0 +1,78 @@
+---
+import LessonLayout from '../../../layouts/LessonLayout.astro';
+import Quiz from '../../../components/Quiz.astro';
+import DidYouKnow from '../../../components/DidYouKnow.astro';
+---
+
+<LessonLayout
+  title="The Mighty Lion"
+  moduleTitle="Animal Friends"
+  moduleNumber={1}
+  lessonNumber={1}
+  totalLessons={2}
+  nextLesson={{ title: "Gentle Giants - Elephants", href: "/lessons/module-1/elephant" }}
+  moduleColor="from-orange-400 to-amber-500"
+  moduleIcon="🦁"
+>
+  <h2>🌍 Introduction</h2>
+  <p>
+    Lions are called the <strong>"King of the Jungle"</strong> but guess what? They don't actually live in jungles!
+    Lions live in <strong>grasslands and savannas</strong> in Africa. These big, beautiful cats are some of the
+    most amazing animals on Earth.
+  </p>
+
+  <h2>👀 What Do Lions Look Like?</h2>
+  <p>
+    Lions are big cats with golden-brown fur. Male lions have a fluffy <strong>mane</strong> around their heads
+    that makes them look like they have a big, furry collar! Female lions don't have manes, which helps them
+    stay cool and sneak up on their food.
+  </p>
+  <p>
+    A grown-up lion can weigh as much as <strong>250 kilograms</strong>. That's heavier than two adult humans
+    put together!
+  </p>
+
+  <DidYouKnow>
+    <p class="text-amber-800">
+      A lion's roar can be heard from <strong>5 miles away</strong>! That's like shouting from one end of town
+      to the other. Lions roar to talk to other lions and to say "this is MY home!"
+    </p>
+  </DidYouKnow>
+
+  <h2>👨‍👩‍👧‍👦 Lion Families</h2>
+  <p>
+    Lions are the <strong>only cats that live in groups</strong>. A lion family is called a <strong>"pride."</strong>
+    A pride usually has about 15 lions, including moms, babies, and a few dads. They work together to hunt and
+    protect each other.
+  </p>
+  <p>
+    Baby lions are called <strong>"cubs."</strong> Cubs love to play, wrestle, and chase each other, just like
+    you might play with your friends!
+  </p>
+
+  <h2>🍖 What Do Lions Eat?</h2>
+  <p>
+    Lions are <strong>carnivores</strong>, which means they only eat meat. They hunt animals like zebras,
+    wildebeest, and antelope. Here's a cool fact: the female lions do most of the hunting! They work as a
+    team to catch their dinner.
+  </p>
+
+  <DidYouKnow title="Hungry Lions!">
+    <p class="text-amber-800">
+      A hungry lion can eat up to <strong>30 kilograms of meat</strong> in one meal. That's like eating
+      120 hamburgers in one sitting!
+    </p>
+  </DidYouKnow>
+
+  <Quiz
+    question="Where do lions live in the wild?"
+    options={[
+      { text: "In the jungle" },
+      { text: "In grasslands and savannas", correct: true },
+      { text: "In the mountains" },
+      { text: "In the ocean" }
+    ]}
+    correctFeedback="Awesome! That's right! Lions live in grasslands and savannas in Africa, not in jungles like many people think."
+    incorrectFeedback="Not quite! Remember, even though lions are called 'King of the Jungle,' they actually live in grasslands and savannas. Go back and read the introduction again!"
+  />
+</LessonLayout>

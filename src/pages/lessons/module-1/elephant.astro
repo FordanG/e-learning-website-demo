@@ -1,0 +1,77 @@
+---
+import LessonLayout from '../../../layouts/LessonLayout.astro';
+import Quiz from '../../../components/Quiz.astro';
+import DidYouKnow from '../../../components/DidYouKnow.astro';
+---
+
+<LessonLayout
+  title="Gentle Giants - Elephants"
+  moduleTitle="Animal Friends"
+  moduleNumber={1}
+  lessonNumber={2}
+  totalLessons={2}
+  prevLesson={{ title: "The Mighty Lion", href: "/lessons/module-1/lion" }}
+  moduleColor="from-orange-400 to-amber-500"
+  moduleIcon="🐘"
+>
+  <h2>🌟 Introduction</h2>
+  <p>
+    Elephants are the <strong>largest animals that live on land</strong>! These gentle giants are super smart
+    and have amazing memories. Let's learn what makes elephants so special.
+  </p>
+
+  <h2>🌍 Two Types of Elephants</h2>
+  <p>
+    There are two main types of elephants: <strong>African elephants</strong> and <strong>Asian elephants</strong>.
+    African elephants are bigger and have larger ears shaped like the continent of Africa! Asian elephants have
+    smaller, rounded ears.
+  </p>
+
+  <h2>👃 That Amazing Trunk</h2>
+  <p>
+    An elephant's trunk is like a <strong>super-tool</strong>! It's actually their nose and upper lip combined.
+    Elephants use their trunks to:
+  </p>
+  <ul class="list-none space-y-2 my-4 pl-4">
+    <li class="flex items-center gap-2"><span>🌬️</span> Breathe and smell</li>
+    <li class="flex items-center gap-2"><span>🍎</span> Grab food and put it in their mouths</li>
+    <li class="flex items-center gap-2"><span>💧</span> Drink water (they suck it up and spray it in!)</li>
+    <li class="flex items-center gap-2"><span>🤗</span> Give hugs to other elephants</li>
+    <li class="flex items-center gap-2"><span>📯</span> Make loud trumpet sounds</li>
+  </ul>
+
+  <DidYouKnow>
+    <p class="text-amber-800">
+      An elephant's trunk has over <strong>40,000 muscles</strong>. Your whole body only has about 600 muscles!
+    </p>
+  </DidYouKnow>
+
+  <h2>🪞 Smart Elephants!</h2>
+  <p>
+    Elephants are one of the few animals that can <strong>recognize themselves in a mirror</strong>. They're
+    also the only animals with <strong>four knees</strong>!
+  </p>
+
+  <h2>👨‍👩‍👧‍👦 Elephant Families</h2>
+  <p>
+    Elephants live in family groups led by the oldest female, called the <strong>matriarch</strong>. She's like
+    the grandmother who knows everything! She remembers where to find water during dry seasons and keeps
+    everyone safe.
+  </p>
+  <p>
+    Baby elephants are called <strong>calves</strong>. When a calf is born, the whole family celebrates! Other
+    elephants help take care of the baby, kind of like having lots of babysitters.
+  </p>
+
+  <Quiz
+    question="What do elephants use their trunks for?"
+    options={[
+      { text: "Only for breathing" },
+      { text: "Only for drinking water" },
+      { text: "Many things like breathing, grabbing food, and giving hugs", correct: true },
+      { text: "Nothing, it's just for decoration" }
+    ]}
+    correctFeedback="That's right! Elephants use their amazing trunks for so many things - breathing, eating, drinking, hugging, and making sounds!"
+    incorrectFeedback="Not quite! An elephant's trunk is like a super-tool that does many things. Read the section about trunks again!"
+  />
+</LessonLayout>

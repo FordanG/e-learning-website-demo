@@ -1,0 +1,111 @@
+---
+import LessonLayout from '../../../layouts/LessonLayout.astro';
+import Quiz from '../../../components/Quiz.astro';
+import DidYouKnow from '../../../components/DidYouKnow.astro';
+---
+
+<LessonLayout
+  title="Eating the Rainbow"
+  moduleTitle="Healthy Habits"
+  moduleNumber={4}
+  lessonNumber={2}
+  totalLessons={2}
+  prevLesson={{ title: "Washing Your Hands", href: "/lessons/module-4/hand-washing" }}
+  moduleColor="from-green-400 to-emerald-500"
+  moduleIcon="🌈"
+>
+  <h2>🌈 Colorful Foods are Super Foods!</h2>
+  <p>
+    Did you know that eating lots of different colored foods helps your body stay strong and healthy?
+    <strong>Different colors mean different vitamins and powers!</strong>
+  </p>
+
+  <h2 class="text-red-600">❤️ Red Foods</h2>
+  <div class="bg-red-50 p-6 rounded-xl my-4 border-l-4 border-red-400">
+    <p class="text-2xl mb-2">🍅 🍓 🌶️ 🍉</p>
+    <p class="font-medium text-gray-700">Tomatoes, strawberries, red peppers, watermelon</p>
+    <p class="mt-2 text-gray-600">
+      Red foods are good for your <strong>heart</strong> and help you <strong>remember things</strong>!
+    </p>
+  </div>
+
+  <h2 class="text-orange-600">🧡 Orange Foods</h2>
+  <div class="bg-orange-50 p-6 rounded-xl my-4 border-l-4 border-orange-400">
+    <p class="text-2xl mb-2">🥕 🍊 🍠 🥭</p>
+    <p class="font-medium text-gray-700">Carrots, oranges, sweet potatoes, mangoes</p>
+    <p class="mt-2 text-gray-600">
+      Orange foods help your <strong>eyes see better</strong>, especially in the dark!
+    </p>
+  </div>
+
+  <h2 class="text-yellow-600">💛 Yellow Foods</h2>
+  <div class="bg-yellow-50 p-6 rounded-xl my-4 border-l-4 border-yellow-400">
+    <p class="text-2xl mb-2">🍌 🌽 🍍 🫑</p>
+    <p class="font-medium text-gray-700">Bananas, corn, pineapple, yellow peppers</p>
+    <p class="mt-2 text-gray-600">
+      Yellow foods give you <strong>energy</strong> and help keep your <strong>skin healthy</strong>!
+    </p>
+  </div>
+
+  <h2 class="text-green-600">💚 Green Foods</h2>
+  <div class="bg-green-50 p-6 rounded-xl my-4 border-l-4 border-green-400">
+    <p class="text-2xl mb-2">🥦 🥬 🫛 🥒 🥝</p>
+    <p class="font-medium text-gray-700">Broccoli, spinach, peas, cucumbers, kiwi</p>
+    <p class="mt-2 text-gray-600">
+      Green foods make your <strong>bones and teeth strong</strong>. They're like superhero food!
+    </p>
+  </div>
+
+  <h2 class="text-purple-600">💜 Blue and Purple Foods</h2>
+  <div class="bg-purple-50 p-6 rounded-xl my-4 border-l-4 border-purple-400">
+    <p class="text-2xl mb-2">🫐 🍇 🍆 🫐</p>
+    <p class="font-medium text-gray-700">Blueberries, grapes, eggplant, plums</p>
+    <p class="mt-2 text-gray-600">
+      Blue and purple foods help your <strong>brain work better</strong> and <strong>remember more</strong>!
+    </p>
+  </div>
+
+  <h2>🏆 The Rainbow Challenge</h2>
+  <div class="bg-gradient-to-r from-red-100 via-yellow-100 via-green-100 to-purple-100 p-6 rounded-xl my-6 text-center">
+    <p class="text-xl font-bold text-gray-800 mb-4">
+      Try to eat at least 3 different colors every day!
+    </p>
+    <p class="text-gray-600">
+      Can you eat all the colors of the rainbow in one week? 🌈
+    </p>
+    <div class="flex justify-center gap-2 mt-4 text-3xl">
+      <span>❤️</span>
+      <span>🧡</span>
+      <span>💛</span>
+      <span>💚</span>
+      <span>💙</span>
+      <span>💜</span>
+    </div>
+  </div>
+
+  <DidYouKnow>
+    <p class="text-amber-800">
+      The more colorful your plate looks, the <strong>healthier</strong> your meal probably is! Different
+      colored foods have different <strong>vitamins</strong> and <strong>nutrients</strong> that your body needs.
+    </p>
+  </DidYouKnow>
+
+  <DidYouKnow title="Fun Food Fact!">
+    <p class="text-amber-800">
+      Carrots weren't always orange! Long ago, most carrots were <strong>purple</strong>! Dutch farmers grew
+      the first orange carrots about 400 years ago.
+    </p>
+  </DidYouKnow>
+
+  <Quiz
+    question="What do orange foods help with?"
+    options={[
+      { text: "Making you taller" },
+      { text: "Helping your eyes see better", correct: true },
+      { text: "Making your hair grow" },
+      { text: "Helping you run faster" }
+    ]}
+    correctFeedback="That's right! Orange foods like carrots help your eyes see better, especially in dim light!"
+    incorrectFeedback="Not quite! Think about carrots - what body part do people say they help? Read the orange foods section again!"
+  />
+</LessonLayout>

@@ -1,0 +1,138 @@
+---
+import LessonLayout from '../../../layouts/LessonLayout.astro';
+import Quiz from '../../../components/Quiz.astro';
+import DidYouKnow from '../../../components/DidYouKnow.astro';
+---
+
+<LessonLayout
+  title="Washing Your Hands"
+  moduleTitle="Healthy Habits"
+  moduleNumber={4}
+  lessonNumber={1}
+  totalLessons={2}
+  nextLesson={{ title: "Eating the Rainbow", href: "/lessons/module-4/rainbow-food" }}
+  moduleColor="from-green-400 to-emerald-500"
+  moduleIcon="🧼"
+>
+  <h2>🦠 Why Wash Your Hands?</h2>
+  <p>
+    Your hands touch lots of things every day: doorknobs, toys, pets, food, and other people's hands!
+    Tiny things called <strong>germs</strong> can stick to your hands. Germs are so small you can't see
+    them, but they can make you sick.
+  </p>
+  <p>
+    Washing your hands <strong>gets rid of germs</strong> and keeps you healthy!
+  </p>
+
+  <h2>⏰ When Should You Wash Your Hands?</h2>
+  <p>Always wash your hands:</p>
+  <ul class="list-none space-y-3 my-6 pl-4">
+    <li class="flex items-center gap-3">
+      <span class="text-2xl">🍽️</span>
+      <span>Before eating</span>
+    </li>
+    <li class="flex items-center gap-3">
+      <span class="text-2xl">🚽</span>
+      <span>After using the bathroom</span>
+    </li>
+    <li class="flex items-center gap-3">
+      <span class="text-2xl">🌳</span>
+      <span>After playing outside</span>
+    </li>
+    <li class="flex items-center gap-3">
+      <span class="text-2xl">🐕</span>
+      <span>After touching pets</span>
+    </li>
+    <li class="flex items-center gap-3">
+      <span class="text-2xl">🤧</span>
+      <span>After blowing your nose or coughing</span>
+    </li>
+    <li class="flex items-center gap-3">
+      <span class="text-2xl">🏥</span>
+      <span>Before and after visiting someone who is sick</span>
+    </li>
+  </ul>
+
+  <h2>✨ The Right Way to Wash</h2>
+  <p>Follow these steps for super clean hands:</p>
+  <div class="space-y-4 my-6">
+    <div class="bg-blue-50 p-4 rounded-xl flex items-center gap-4">
+      <span class="w-10 h-10 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold">1</span>
+      <div>
+        <span class="text-2xl mr-2">💧</span>
+        <strong>Wet</strong> your hands with clean water
+      </div>
+    </div>
+    <div class="bg-green-50 p-4 rounded-xl flex items-center gap-4">
+      <span class="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center font-bold">2</span>
+      <div>
+        <span class="text-2xl mr-2">🧴</span>
+        <strong>Soap it up!</strong> Use enough soap to cover all of your hands
+      </div>
+    </div>
+    <div class="bg-yellow-50 p-4 rounded-xl flex items-center gap-4">
+      <span class="w-10 h-10 bg-yellow-500 text-white rounded-full flex items-center justify-center font-bold">3</span>
+      <div>
+        <span class="text-2xl mr-2">🎵</span>
+        <strong>Scrub for 20 seconds</strong> - That's about as long as singing "Happy Birthday" twice!
+      </div>
+    </div>
+    <div class="bg-cyan-50 p-4 rounded-xl flex items-center gap-4">
+      <span class="w-10 h-10 bg-cyan-500 text-white rounded-full flex items-center justify-center font-bold">4</span>
+      <div>
+        <span class="text-2xl mr-2">🚿</span>
+        <strong>Rinse</strong> all the soap off under clean water
+      </div>
+    </div>
+    <div class="bg-purple-50 p-4 rounded-xl flex items-center gap-4">
+      <span class="w-10 h-10 bg-purple-500 text-white rounded-full flex items-center justify-center font-bold">5</span>
+      <div>
+        <span class="text-2xl mr-2">🧻</span>
+        <strong>Dry</strong> your hands with a clean towel
+      </div>
+    </div>
+  </div>
+
+  <h2>👆 Don't Forget These Spots!</h2>
+  <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 my-6">
+    <div class="bg-pink-50 p-3 rounded-xl text-center">
+      <span class="text-2xl">🤞</span>
+      <p class="text-sm text-gray-600 mt-1">Between fingers</p>
+    </div>
+    <div class="bg-pink-50 p-3 rounded-xl text-center">
+      <span class="text-2xl">💅</span>
+      <p class="text-sm text-gray-600 mt-1">Under fingernails</p>
+    </div>
+    <div class="bg-pink-50 p-3 rounded-xl text-center">
+      <span class="text-2xl">🤚</span>
+      <p class="text-sm text-gray-600 mt-1">Back of hands</p>
+    </div>
+    <div class="bg-pink-50 p-3 rounded-xl text-center">
+      <span class="text-2xl">👍</span>
+      <p class="text-sm text-gray-600 mt-1">Thumbs</p>
+    </div>
+    <div class="bg-pink-50 p-3 rounded-xl text-center">
+      <span class="text-2xl">⌚</span>
+      <p class="text-sm text-gray-600 mt-1">Wrists</p>
+    </div>
+  </div>
+
+  <DidYouKnow>
+    <p class="text-amber-800">
+      Washing your hands with soap and water can prevent about <strong>30% of diarrhea-related illnesses</strong>
+      and about <strong>20% of respiratory infections</strong> like colds! Clean hands = healthy you!
+    </p>
+  </DidYouKnow>
+
+  <Quiz
+    question="How long should you scrub your hands with soap?"
+    options={[
+      { text: "5 seconds" },
+      { text: "10 seconds" },
+      { text: "20 seconds", correct: true },
+      { text: "1 minute" }
+    ]}
+    correctFeedback="That's right! 20 seconds is the magic number - about as long as singing 'Happy Birthday' twice!"
+    incorrectFeedback="Not quite! Remember the tip: scrub for as long as it takes to sing 'Happy Birthday' twice. How long is that?"
+  />
+</LessonLayout>

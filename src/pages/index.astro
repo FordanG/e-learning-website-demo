@@ -1,0 +1,245 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const modules = [
+  {
+    id: 1,
+    title: "Animal Friends",
+    description: "Meet amazing animals from around the world! Learn about lions, elephants, and more.",
+    icon: "🦁",
+    color: "from-orange-400 to-amber-500",
+    bgColor: "bg-orange-50",
+    lessons: [
+      { title: "The Mighty Lion", href: "/lessons/module-1/lion" },
+      { title: "Gentle Giants - Elephants", href: "/lessons/module-1/elephant" }
+    ]
+  },
+  {
+    id: 2,
+    title: "Number Fun",
+    description: "Count, add, and have fun with numbers! Math has never been this exciting.",
+    icon: "🔢",
+    color: "from-blue-400 to-cyan-500",
+    bgColor: "bg-blue-50",
+    lessons: [
+      { title: "Counting to 20", href: "/lessons/module-2/counting" },
+      { title: "Adding Numbers", href: "/lessons/module-2/adding" }
+    ]
+  },
+  {
+    id: 3,
+    title: "Space Explorers",
+    description: "Blast off into space! Discover planets, stars, and the mysteries of the universe.",
+    icon: "🚀",
+    color: "from-purple-400 to-indigo-500",
+    bgColor: "bg-purple-50",
+    lessons: [
+      { title: "Our Solar System", href: "/lessons/module-3/solar-system" },
+      { title: "The Moon", href: "/lessons/module-3/moon" }
+    ]
+  },
+  {
+    id: 4,
+    title: "Healthy Habits",
+    description: "Learn how to stay healthy and strong! Good habits make happy kids.",
+    icon: "💪",
+    color: "from-green-400 to-emerald-500",
+    bgColor: "bg-green-50",
+    lessons: [
+      { title: "Washing Your Hands", href: "/lessons/module-4/hand-washing" },
+      { title: "Eating the Rainbow", href: "/lessons/module-4/rainbow-food" }
+    ]
+  }
+];
+---
+
+<Layout title="Home">
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden py-16 lg:py-24">
+    <!-- Floating decorations -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <span class="absolute top-20 left-10 text-6xl animate-float opacity-20">⭐</span>
+      <span class="absolute top-40 right-20 text-5xl animate-float opacity-20" style="animation-delay: 0.5s;">🌈</span>
+      <span class="absolute bottom-20 left-1/4 text-4xl animate-float opacity-20" style="animation-delay: 1s;">🎈</span>
+      <span class="absolute top-1/3 right-1/4 text-5xl animate-float opacity-20" style="animation-delay: 1.5s;">✨</span>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="text-center">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+          Welcome to
+          <span class="bg-gradient-to-r from-orange-500 via-pink-500 to-purple-500 bg-clip-text text-transparent">
+            KidLearn!
+          </span>
+        </h1>
+        <p class="text-xl sm:text-2xl text-gray-600 max-w-3xl mx-auto mb-8">
+          Your fun adventure into learning starts here! Explore exciting modules about animals,
+          numbers, space, and healthy habits.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <a
+            href="#modules"
+            class="px-8 py-4 rounded-full bg-gradient-to-r from-orange-400 to-pink-500 text-white font-bold text-lg shadow-lg hover:shadow-xl hover:scale-105 transition-all"
+          >
+            Start Learning! 🎉
+          </a>
+          <div class="flex items-center gap-2 text-gray-500">
+            <span class="text-3xl">🎮</span>
+            <span>Interactive quizzes included!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fun stats -->
+      <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 text-center shadow-lg">
+          <span class="text-4xl block mb-2">📚</span>
+          <span class="text-3xl font-bold text-gray-900">4</span>
+          <p class="text-gray-600">Modules</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 text-center shadow-lg">
+          <span class="text-4xl block mb-2">📖</span>
+          <span class="text-3xl font-bold text-gray-900">8</span>
+          <p class="text-gray-600">Lessons</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 text-center shadow-lg">
+          <span class="text-4xl block mb-2">🎯</span>
+          <span class="text-3xl font-bold text-gray-900">8</span>
+          <p class="text-gray-600">Quizzes</p>
+        </div>
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 text-center shadow-lg">
+          <span class="text-4xl block mb-2">🎉</span>
+          <span class="text-3xl font-bold text-gray-900">∞</span>
+          <p class="text-gray-600">Fun!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modules Section -->
+  <section id="modules" class="py-16 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+          Choose Your Adventure! 🗺️
+        </h2>
+        <p class="text-xl text-gray-600">
+          Pick a module and start exploring. Each one is packed with fun facts and activities!
+        </p>
+      </div>
+
+      <!-- Module Cards Grid -->
+      <div class="grid md:grid-cols-2 gap-8">
+        {modules.map((module) => (
+          <div
+            class={`${module.bgColor} rounded-3xl p-8 shadow-lg card-hover border-2 border-white/50`}
+          >
+            <div class="flex items-start gap-4 mb-6">
+              <span class="text-6xl">{module.icon}</span>
+              <div>
+                <span class="text-sm font-medium text-gray-500">Module {module.id}</span>
+                <h3 class="text-2xl font-bold text-gray-900">{module.title}</h3>
+              </div>
+            </div>
+            <p class="text-gray-600 mb-6">{module.description}</p>
+
+            <!-- Lessons List -->
+            <div class="space-y-3 mb-6">
+              <h4 class="font-semibold text-gray-700 flex items-center gap-2">
+                <span>📝</span> Lessons:
+              </h4>
+              {module.lessons.map((lesson, index) => (
+                <a
+                  href={lesson.href}
+                  class="flex items-center gap-3 p-3 bg-white/70 rounded-xl hover:bg-white hover:shadow-md transition-all group"
+                >
+                  <span class={`w-8 h-8 rounded-full bg-gradient-to-r ${module.color} text-white flex items-center justify-center font-bold text-sm`}>
+                    {index + 1}
+                  </span>
+                  <span class="text-gray-700 group-hover:text-gray-900 font-medium">
+                    {lesson.title}
+                  </span>
+                  <span class="ml-auto text-gray-400 group-hover:text-gray-600 group-hover:translate-x-1 transition-transform">
+                    →
+                  </span>
+                </a>
+              ))}
+            </div>
+
+            <!-- Start Button -->
+            <a
+              href={module.lessons[0].href}
+              class={`block w-full py-3 px-6 rounded-xl bg-gradient-to-r ${module.color} text-white font-bold text-center shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all`}
+            >
+              Start Module {module.id}! 🚀
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-16 bg-white/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+          Why You'll Love Learning Here! 💖
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+          <span class="text-5xl block mb-4">🎮</span>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Fun Quizzes</h3>
+          <p class="text-gray-600">Test what you learned with exciting interactive quizzes!</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+          <span class="text-5xl block mb-4">🎨</span>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Colorful Design</h3>
+          <p class="text-gray-600">Beautiful pictures and animations make learning exciting!</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+          <span class="text-5xl block mb-4">📱</span>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Learn Anywhere</h3>
+          <p class="text-gray-600">Works great on phones, tablets, and computers!</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+          <span class="text-5xl block mb-4">🔊</span>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Audio Support</h3>
+          <p class="text-gray-600">Listen to lessons being read aloud while you follow along!</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+          <span class="text-5xl block mb-4">🧠</span>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Fun Facts</h3>
+          <p class="text-gray-600">Discover amazing "Did You Know?" facts in every lesson!</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+          <span class="text-5xl block mb-4">⭐</span>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Easy to Use</h3>
+          <p class="text-gray-600">Simple navigation so you can focus on having fun!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-r from-orange-400 via-pink-500 to-purple-500 rounded-3xl p-8 md:p-12 text-center text-white shadow-2xl">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4">
+          Ready to Start Your Adventure? 🌟
+        </h2>
+        <p class="text-xl mb-8 text-white/90">
+          Jump into any module and start learning something amazing today!
+        </p>
+        <a
+          href="#modules"
+          class="inline-block px-8 py-4 bg-white text-gray-900 font-bold rounded-full text-lg shadow-lg hover:shadow-xl hover:scale-105 transition-all"
+        >
+          Let's Go! 🎉
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,134 @@
+---
+import LessonLayout from '../../../layouts/LessonLayout.astro';
+import Quiz from '../../../components/Quiz.astro';
+import DidYouKnow from '../../../components/DidYouKnow.astro';
+---
+
+<LessonLayout
+  title="Counting to 20"
+  moduleTitle="Number Fun"
+  moduleNumber={2}
+  lessonNumber={1}
+  totalLessons={2}
+  nextLesson={{ title: "Adding Numbers", href: "/lessons/module-2/adding" }}
+  moduleColor="from-blue-400 to-cyan-500"
+  moduleIcon="🔢"
+>
+  <h2>🎉 Let's Count Together!</h2>
+  <p>
+    Numbers are everywhere! We use them every single day. Let's practice counting from <strong>1 to 20</strong>.
+  </p>
+
+  <h2>🔢 Numbers 1-10</h2>
+  <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 my-6">
+    <div class="bg-blue-50 p-4 rounded-xl text-center">
+      <span class="text-3xl font-bold text-blue-600">1</span>
+      <p class="text-sm text-gray-600 mt-1">One<br/>👃 like one nose!</p>
+    </div>
+    <div class="bg-blue-50 p-4 rounded-xl text-center">
+      <span class="text-3xl font-bold text-blue-600">2</span>
+      <p class="text-sm text-gray-600 mt-1">Two<br/>✋✋ like your hands</p>
+    </div>
+    <div class="bg-blue-50 p-4 rounded-xl text-center">
+      <span class="text-3xl font-bold text-blue-600">3</span>
+      <p class="text-sm text-gray-600 mt-1">Three<br/>🛴 tricycle wheels</p>
+    </div>
+    <div class="bg-blue-50 p-4 rounded-xl text-center">
+      <span class="text-3xl font-bold text-blue-600">4</span>
+      <p class="text-sm text-gray-600 mt-1">Four<br/>🐕 dog legs</p>
+    </div>
+    <div class="bg-blue-50 p-4 rounded-xl text-center">
+      <span class="text-3xl font-bold text-blue-600">5</span>
+      <p class="text-sm text-gray-600 mt-1">Five<br/>🖐️ fingers on one hand</p>
+    </div>
+    <div class="bg-cyan-50 p-4 rounded-xl text-center">
+      <span class="text-3xl font-bold text-cyan-600">6</span>
+      <p class="text-sm text-gray-600 mt-1">Six<br/>🐜 insect legs</p>
+    </div>
+    <div class="bg-cyan-50 p-4 rounded-xl text-center">
+      <span class="text-3xl font-bold text-cyan-600">7</span>
+      <p class="text-sm text-gray-600 mt-1">Seven<br/>📅 days in a week</p>
+    </div>
+    <div class="bg-cyan-50 p-4 rounded-xl text-center">
+      <span class="text-3xl font-bold text-cyan-600">8</span>
+      <p class="text-sm text-gray-600 mt-1">Eight<br/>🕷️ spider legs</p>
+    </div>
+    <div class="bg-cyan-50 p-4 rounded-xl text-center">
+      <span class="text-3xl font-bold text-cyan-600">9</span>
+      <p class="text-sm text-gray-600 mt-1">Nine<br/>🌍 planets (well, 8!)</p>
+    </div>
+    <div class="bg-cyan-50 p-4 rounded-xl text-center">
+      <span class="text-3xl font-bold text-cyan-600">10</span>
+      <p class="text-sm text-gray-600 mt-1">Ten<br/>🙌 all your fingers</p>
+    </div>
+  </div>
+
+  <h2>🔢 Numbers 11-20</h2>
+  <p>Here's a trick! After 10, we start combining words:</p>
+  <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 my-6">
+    <div class="bg-purple-50 p-3 rounded-xl text-center">
+      <span class="text-2xl font-bold text-purple-600">11</span>
+      <p class="text-xs text-gray-600">Eleven</p>
+    </div>
+    <div class="bg-purple-50 p-3 rounded-xl text-center">
+      <span class="text-2xl font-bold text-purple-600">12</span>
+      <p class="text-xs text-gray-600">Twelve</p>
+    </div>
+    <div class="bg-purple-50 p-3 rounded-xl text-center">
+      <span class="text-2xl font-bold text-purple-600">13</span>
+      <p class="text-xs text-gray-600">Thirteen</p>
+    </div>
+    <div class="bg-purple-50 p-3 rounded-xl text-center">
+      <span class="text-2xl font-bold text-purple-600">14</span>
+      <p class="text-xs text-gray-600">Fourteen</p>
+    </div>
+    <div class="bg-purple-50 p-3 rounded-xl text-center">
+      <span class="text-2xl font-bold text-purple-600">15</span>
+      <p class="text-xs text-gray-600">Fifteen</p>
+    </div>
+    <div class="bg-pink-50 p-3 rounded-xl text-center">
+      <span class="text-2xl font-bold text-pink-600">16</span>
+      <p class="text-xs text-gray-600">Sixteen</p>
+    </div>
+    <div class="bg-pink-50 p-3 rounded-xl text-center">
+      <span class="text-2xl font-bold text-pink-600">17</span>
+      <p class="text-xs text-gray-600">Seventeen</p>
+    </div>
+    <div class="bg-pink-50 p-3 rounded-xl text-center">
+      <span class="text-2xl font-bold text-pink-600">18</span>
+      <p class="text-xs text-gray-600">Eighteen</p>
+    </div>
+    <div class="bg-pink-50 p-3 rounded-xl text-center">
+      <span class="text-2xl font-bold text-pink-600">19</span>
+      <p class="text-xs text-gray-600">Nineteen</p>
+    </div>
+    <div class="bg-pink-50 p-3 rounded-xl text-center">
+      <span class="text-2xl font-bold text-pink-600">20</span>
+      <p class="text-xs text-gray-600">Twenty</p>
+    </div>
+  </div>
+
+  <h2>⭐ Counting Practice</h2>
+  <div class="bg-gradient-to-r from-yellow-50 to-orange-50 p-6 rounded-xl my-6">
+    <p class="font-bold text-gray-700 mb-2">Count the stars:</p>
+    <p class="text-3xl tracking-wider">⭐⭐⭐⭐⭐⭐⭐</p>
+    <p class="text-gray-600 mt-2">How many did you count? <span class="font-bold">(Answer: 7)</span></p>
+  </div>
+  <div class="bg-gradient-to-r from-pink-50 to-red-50 p-6 rounded-xl my-6">
+    <p class="font-bold text-gray-700 mb-2">Count the hearts:</p>
+    <p class="text-3xl tracking-wider">❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️</p>
+    <p class="text-gray-600 mt-2">How many did you count? <span class="font-bold">(Answer: 12)</span></p>
+  </div>
+
+  <Quiz
+    question="What number comes after 15?"
+    options={[
+      { text: "14" },
+      { text: "17" },
+      { text: "16", correct: true },
+      { text: "20" }
+    ]}
+    correctFeedback="That's right! 16 comes right after 15. Great counting!"
+    incorrectFeedback="Not quite! Remember, we count in order: 14, 15, 16, 17... Try again!"
+  />
+</LessonLayout>

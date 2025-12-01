@@ -1,0 +1,100 @@
+---
+import LessonLayout from '../../../layouts/LessonLayout.astro';
+import Quiz from '../../../components/Quiz.astro';
+import DidYouKnow from '../../../components/DidYouKnow.astro';
+---
+
+<LessonLayout
+  title="Adding Numbers"
+  moduleTitle="Number Fun"
+  moduleNumber={2}
+  lessonNumber={2}
+  totalLessons={2}
+  prevLesson={{ title: "Counting to 20", href: "/lessons/module-2/counting" }}
+  moduleColor="from-blue-400 to-cyan-500"
+  moduleIcon="➕"
+>
+  <h2>🤔 What is Adding?</h2>
+  <p>
+    Adding means <strong>putting things together</strong> to find out how many you have in total.
+    When we add, we use this symbol: <span class="text-2xl font-bold text-blue-600">+</span>
+  </p>
+  <p>
+    The answer to an adding problem is called the <strong>"sum."</strong>
+  </p>
+
+  <h2>🍎 Let's Try It!</h2>
+  <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-xl my-6">
+    <p class="text-gray-700 mb-4">
+      If you have <strong>2 apples</strong> and your friend gives you <strong>3 more apples</strong>,
+      how many apples do you have now?
+    </p>
+    <p class="text-3xl font-bold text-center text-green-600 mb-4">
+      2 + 3 = 5
+    </p>
+    <p class="text-center text-gray-600">You have <strong>5 apples</strong>! Yummy!</p>
+  </div>
+
+  <h2>🖼️ Adding with Pictures</h2>
+  <div class="bg-gradient-to-r from-red-50 to-orange-50 p-6 rounded-xl my-6 text-center">
+    <p class="text-4xl mb-4">🍎🍎 + 🍎🍎🍎 = 🍎🍎🍎🍎🍎</p>
+    <p class="text-gray-600">
+      See? <strong>Two apples</strong> plus <strong>three apples</strong> equals <strong>five apples</strong>!
+    </p>
+  </div>
+
+  <h2>💡 Tips for Adding</h2>
+  <ul class="list-none space-y-3 my-6 pl-4">
+    <li class="flex items-start gap-3">
+      <span class="text-2xl">🖐️</span>
+      <span>You can use your <strong>fingers</strong> to help you count</span>
+    </li>
+    <li class="flex items-start gap-3">
+      <span class="text-2xl">🔢</span>
+      <span>Start with the <strong>bigger number</strong> and count up</span>
+    </li>
+    <li class="flex items-start gap-3">
+      <span class="text-2xl">✏️</span>
+      <span>Draw <strong>pictures</strong> if it helps you see the problem</span>
+    </li>
+  </ul>
+
+  <h2>📝 Practice Problems</h2>
+  <div class="grid grid-cols-2 gap-4 my-6">
+    <div class="bg-blue-50 p-4 rounded-xl text-center">
+      <p class="text-xl font-bold text-blue-600">1 + 1 = ?</p>
+      <p class="text-gray-500 mt-2">(Answer: 2)</p>
+    </div>
+    <div class="bg-purple-50 p-4 rounded-xl text-center">
+      <p class="text-xl font-bold text-purple-600">3 + 2 = ?</p>
+      <p class="text-gray-500 mt-2">(Answer: 5)</p>
+    </div>
+    <div class="bg-green-50 p-4 rounded-xl text-center">
+      <p class="text-xl font-bold text-green-600">4 + 4 = ?</p>
+      <p class="text-gray-500 mt-2">(Answer: 8)</p>
+    </div>
+    <div class="bg-orange-50 p-4 rounded-xl text-center">
+      <p class="text-xl font-bold text-orange-600">5 + 3 = ?</p>
+      <p class="text-gray-500 mt-2">(Answer: 8)</p>
+    </div>
+  </div>
+
+  <DidYouKnow>
+    <p class="text-amber-800">
+      The <strong>+</strong> symbol for adding was first used over 500 years ago! Before that, people wrote
+      the whole word "plus" or "and" every time they wanted to add.
+    </p>
+  </DidYouKnow>
+
+  <Quiz
+    question="What is 3 + 4?"
+    options={[
+      { text: "5" },
+      { text: "6" },
+      { text: "7", correct: true },
+      { text: "8" }
+    ]}
+    correctFeedback="That's right! 3 + 4 = 7. You can count: 3, then 4, 5, 6, 7. Great job!"
+    incorrectFeedback="Not quite! Try using your fingers: hold up 3, then count 4 more. What do you get?"
+  />
+</LessonLayout>

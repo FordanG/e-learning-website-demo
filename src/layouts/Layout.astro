@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Fun learning adventures for curious kids!" } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} | KidLearn</title>
+  </head>
+  <body class="min-h-screen">
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <a href="/" class="flex items-center gap-2 group">
+            <span class="text-4xl group-hover:animate-wiggle">🎓</span>
+            <span class="text-2xl font-bold bg-gradient-to-r from-orange-500 via-pink-500 to-purple-500 bg-clip-text text-transparent">
+              KidLearn
+            </span>
+          </a>
+          <div class="flex items-center gap-4">
+            <a
+              href="/"
+              class="px-4 py-2 rounded-full text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors font-medium"
+            >
+              Home
+            </a>
+            <a
+              href="/#modules"
+              class="px-4 py-2 rounded-full bg-gradient-to-r from-orange-400 to-pink-500 text-white font-medium hover:shadow-lg transition-shadow"
+            >
+              Start Learning
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/80 backdrop-blur-md mt-16 py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🎓</span>
+            <span class="font-bold text-gray-700">KidLearn</span>
+          </div>
+          <p class="text-gray-500 text-sm">
+            Making learning fun and exciting for curious minds!
+          </p>
+          <div class="flex items-center gap-4 text-2xl">
+            <span class="hover:scale-125 transition-transform cursor-pointer">🦁</span>
+            <span class="hover:scale-125 transition-transform cursor-pointer">🐘</span>
+            <span class="hover:scale-125 transition-transform cursor-pointer">🚀</span>
+            <span class="hover:scale-125 transition-transform cursor-pointer">🌟</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

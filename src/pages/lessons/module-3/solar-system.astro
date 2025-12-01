@@ -1,0 +1,129 @@
+---
+import LessonLayout from '../../../layouts/LessonLayout.astro';
+import Quiz from '../../../components/Quiz.astro';
+import DidYouKnow from '../../../components/DidYouKnow.astro';
+---
+
+<LessonLayout
+  title="Our Solar System"
+  moduleTitle="Space Explorers"
+  moduleNumber={3}
+  lessonNumber={1}
+  totalLessons={2}
+  nextLesson={{ title: "The Moon", href: "/lessons/module-3/moon" }}
+  moduleColor="from-purple-400 to-indigo-500"
+  moduleIcon="🚀"
+>
+  <h2>🌌 Welcome to Space!</h2>
+  <p>
+    Look up at the night sky. See all those tiny lights? Those are <strong>stars</strong>, and they're
+    really, really far away! Our <strong>Sun</strong> is also a star, but it looks so big because it's
+    the closest star to Earth.
+  </p>
+
+  <h2>☀️ What is the Solar System?</h2>
+  <p>
+    The solar system is like a big family. The <strong>Sun</strong> is in the middle, and <strong>eight planets</strong>
+    go around it in circles called <strong>"orbits."</strong> Our planet Earth is one of these eight planets!
+  </p>
+
+  <h2>🪐 Meet the Planets</h2>
+  <p>Here are all eight planets, starting from the closest to the Sun:</p>
+
+  <div class="space-y-4 my-6">
+    <div class="bg-gray-100 p-4 rounded-xl flex items-center gap-4">
+      <span class="text-4xl">☿️</span>
+      <div>
+        <h4 class="font-bold text-gray-900">Mercury</h4>
+        <p class="text-gray-600 text-sm">The smallest planet and closest to the Sun. It's super hot during the day and freezing cold at night!</p>
+      </div>
+    </div>
+    <div class="bg-orange-50 p-4 rounded-xl flex items-center gap-4">
+      <span class="text-4xl">♀️</span>
+      <div>
+        <h4 class="font-bold text-gray-900">Venus</h4>
+        <p class="text-gray-600 text-sm">The hottest planet! It's covered in thick clouds that trap heat inside.</p>
+      </div>
+    </div>
+    <div class="bg-blue-50 p-4 rounded-xl flex items-center gap-4">
+      <span class="text-4xl">🌍</span>
+      <div>
+        <h4 class="font-bold text-gray-900">Earth</h4>
+        <p class="text-gray-600 text-sm">That's us! The only planet we know of that has life. We have water, air, and lots of plants and animals.</p>
+      </div>
+    </div>
+    <div class="bg-red-50 p-4 rounded-xl flex items-center gap-4">
+      <span class="text-4xl">♂️</span>
+      <div>
+        <h4 class="font-bold text-gray-900">Mars</h4>
+        <p class="text-gray-600 text-sm">The Red Planet! It looks red because of rusty iron in its soil. Scientists are hoping to send people there someday!</p>
+      </div>
+    </div>
+    <div class="bg-amber-50 p-4 rounded-xl flex items-center gap-4">
+      <span class="text-4xl">🟠</span>
+      <div>
+        <h4 class="font-bold text-gray-900">Jupiter</h4>
+        <p class="text-gray-600 text-sm">The biggest planet! It's so big that 1,300 Earths could fit inside it. It has a giant storm called the Great Red Spot.</p>
+      </div>
+    </div>
+    <div class="bg-yellow-50 p-4 rounded-xl flex items-center gap-4">
+      <span class="text-4xl">🪐</span>
+      <div>
+        <h4 class="font-bold text-gray-900">Saturn</h4>
+        <p class="text-gray-600 text-sm">Famous for its beautiful rings! The rings are made of ice and rock.</p>
+      </div>
+    </div>
+    <div class="bg-cyan-50 p-4 rounded-xl flex items-center gap-4">
+      <span class="text-4xl">🔵</span>
+      <div>
+        <h4 class="font-bold text-gray-900">Uranus</h4>
+        <p class="text-gray-600 text-sm">This planet spins on its side, like a rolling ball!</p>
+      </div>
+    </div>
+    <div class="bg-indigo-50 p-4 rounded-xl flex items-center gap-4">
+      <span class="text-4xl">🔷</span>
+      <div>
+        <h4 class="font-bold text-gray-900">Neptune</h4>
+        <p class="text-gray-600 text-sm">The windiest planet! Winds there can blow faster than any hurricane on Earth.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>🧠 How to Remember the Order</h2>
+  <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-6 rounded-xl my-6">
+    <p class="font-bold text-purple-700 mb-4">Try this sentence:</p>
+    <p class="text-xl text-center font-bold text-gray-800 mb-4">
+      "My Very Excited Mother Just Served Us Nachos"
+    </p>
+    <p class="text-gray-600 mb-4">The first letter of each word matches the first letter of each planet!</p>
+    <div class="grid grid-cols-4 gap-2 text-center text-sm">
+      <div><strong>M</strong>y = <strong>M</strong>ercury</div>
+      <div><strong>V</strong>ery = <strong>V</strong>enus</div>
+      <div><strong>E</strong>xcited = <strong>E</strong>arth</div>
+      <div><strong>M</strong>other = <strong>M</strong>ars</div>
+      <div><strong>J</strong>ust = <strong>J</strong>upiter</div>
+      <div><strong>S</strong>erved = <strong>S</strong>aturn</div>
+      <div><strong>U</strong>s = <strong>U</strong>ranus</div>
+      <div><strong>N</strong>achos = <strong>N</strong>eptune</div>
+    </div>
+  </div>
+
+  <DidYouKnow>
+    <p class="text-amber-800">
+      A day on Jupiter is only <strong>10 hours</strong> long, but a year on Jupiter is <strong>12 Earth years</strong>!
+      Imagine having your birthday only once every 12 years!
+    </p>
+  </DidYouKnow>
+
+  <Quiz
+    question="Which planet is known for its beautiful rings?"
+    options={[
+      { text: "Jupiter" },
+      { text: "Mars" },
+      { text: "Saturn", correct: true },
+      { text: "Neptune" }
+    ]}
+    correctFeedback="That's right! Saturn is famous for its beautiful rings made of ice and rock!"
+    incorrectFeedback="Not quite! Think about which planet has those famous circles around it. Look at the planet list again!"
+  />
+</LessonLayout>

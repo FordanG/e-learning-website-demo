@@ -1,0 +1,123 @@
+---
+interface Props {
+  question: string;
+  options: { text: string; correct?: boolean }[];
+  correctFeedback: string;
+  incorrectFeedback: string;
+}
+
+const { question, options, correctFeedback, incorrectFeedback } = Astro.props;
+const quizId = `quiz-${Math.random().toString(36).substr(2, 9)}`;
+---
+
+<div class="quiz-container my-8 p-6 bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl border-2 border-blue-200 shadow-lg" data-quiz-id={quizId}>
+  <div class="flex items-center gap-3 mb-4">
+    <span class="text-3xl">🎯</span>
+    <h3 class="text-xl font-bold text-gray-800">Check Your Understanding!</h3>
+  </div>
+
+  <p class="text-lg font-medium text-gray-700 mb-4">{question}</p>
+
+  <div class="space-y-3 quiz-options">
+    {options.map((option, index) => (
+      <button
+        class="quiz-option w-full p-4 text-left rounded-xl border-2 border-gray-200 bg-white hover:border-blue-400 hover:bg-blue-50 transition-all flex items-center gap-3 group"
+        data-correct={option.correct ? "true" : "false"}
+      >
+        <span class="w-8 h-8 rounded-full bg-gray-100 group-hover:bg-blue-100 flex items-center justify-center font-bold text-gray-500 group-hover:text-blue-600 transition-colors">
+          {String.fromCharCode(65 + index)}
+        </span>
+        <span class="text-gray-700 group-hover:text-gray-900">{option.text}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="quiz-feedback hidden mt-4 p-4 rounded-xl" aria-live="polite">
+    <div class="feedback-correct hidden">
+      <div class="flex items-center gap-3 text-green-700">
+        <span class="text-3xl">🎉</span>
+        <span class="font-bold">Correct!</span>
+      </div>
+      <p class="mt-2 text-green-600">{correctFeedback}</p>
+    </div>
+    <div class="feedback-incorrect hidden">
+      <div class="flex items-center gap-3 text-red-700">
+        <span class="text-3xl">🤔</span>
+        <span class="font-bold">Not quite!</span>
+      </div>
+      <p class="mt-2 text-red-600">{incorrectFeedback}</p>
+    </div>
+  </div>
+
+  <button class="quiz-retry hidden mt-4 px-6 py-2 bg-blue-500 text-white rounded-full font-medium hover:bg-blue-600 transition-colors">
+    Try Again 🔄
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll('.quiz-container').forEach(container => {
+    const options = container.querySelectorAll('.quiz-option');
+    const feedback = container.querySelector('.quiz-feedback');
+    const correctFeedback = container.querySelector('.feedback-correct');
+    const incorrectFeedback = container.querySelector('.feedback-incorrect');
+    const retryBtn = container.querySelector('.quiz-retry');
+
+    options.forEach(option => {
+      option.addEventListener('click', () => {
+        // Disable all options
+        options.forEach(opt => {
+          opt.classList.add('pointer-events-none');
+        });
+
+        const isCorrect = option.dataset.correct === 'true';
+
+        // Show feedback
+        feedback?.classList.remove('hidden');
+
+        if (isCorrect) {
+          option.classList.remove('border-gray-200', 'bg-white');
+          option.classList.add('border-green-500', 'bg-green-50');
+          correctFeedback?.classList.remove('hidden');
+          incorrectFeedback?.classList.add('hidden');
+          feedback?.classList.add('bg-green-50', 'border', 'border-green-200');
+
+          // Add confetti effect
+          const confetti = document.createElement('div');
+          confetti.innerHTML = '🎉✨🌟';
+          confetti.className = 'absolute text-4xl pointer-events-none';
+          confetti.style.cssText = 'animation: confetti 1s ease-out forwards; top: 50%; left: 50%; transform: translate(-50%, -50%);';
+          container.style.position = 'relative';
+          container.appendChild(confetti);
+          setTimeout(() => confetti.remove(), 1000);
+        } else {
+          option.classList.remove('border-gray-200', 'bg-white');
+          option.classList.add('border-red-500', 'bg-red-50', 'animate-shake');
+          correctFeedback?.classList.add('hidden');
+          incorrectFeedback?.classList.remove('hidden');
+          feedback?.classList.add('bg-red-50', 'border', 'border-red-200');
+          retryBtn?.classList.remove('hidden');
+
+          // Highlight correct answer
+          options.forEach(opt => {
+            if (opt.dataset.correct === 'true') {
+              opt.classList.remove('border-gray-200', 'bg-white');
+              opt.classList.add('border-green-500', 'bg-green-50');
+            }
+          });
+        }
+      });
+    });
+
+    retryBtn?.addEventListener('click', () => {
+      options.forEach(opt => {
+        opt.classList.remove('pointer-events-none', 'border-green-500', 'bg-green-50', 'border-red-500', 'bg-red-50', 'animate-shake');
+        opt.classList.add('border-gray-200', 'bg-white');
+      });
+      feedback?.classList.add('hidden');
+      feedback?.classList.remove('bg-green-50', 'bg-red-50', 'border', 'border-green-200', 'border-red-200');
+      correctFeedback?.classList.add('hidden');
+      incorrectFeedback?.classList.add('hidden');
+      retryBtn?.classList.add('hidden');
+    });
+  });
+</script>
